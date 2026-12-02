@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="A classroom team quiz on health, mental health, welfare and sports vocabulary.">
+  <title>Unit 3 Vocabulary Showdown</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c9f277'/%3E%3Cpath d='M13 18h8l6 19 6-19h8L30 47h-7zM44 38h7v8h-7z' fill='%23111a24'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M5 8h5l4.5 14L19 8h5l-7 18h-5zM23 22h4v4h-4z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Vocabulary Showdown</span>
+      </div>
+      <div class="head-actions">
+        <button id="rules-button" class="quiet" type="button">How to play</button>
+        <button id="fullscreen-button" class="quiet fullscreen" type="button" aria-label="Full screen" title="Full screen">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="setup" class="setup-view" aria-labelledby="setup-title">
+      <div class="setup-heading">
+        <p class="eyebrow">Unit 3 · 2º Bachillerato</p>
+        <h1 id="setup-title">Vocabulary<br><span>Showdown</span></h1>
+        <p class="subtitle">Health, mental health, welfare and sports</p>
+        <div class="mini-board" aria-hidden="true">
+          <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+          <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
+          <span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+        </div>
+      </div>
+
+      <form id="setup-form" class="setup-panel panel">
+        <div>
+          <h2>Set up the game</h2>
+          <p>50 questions · 100, 200 or 300 points each</p>
+        </div>
+        <div class="settings-grid">
+          <label for="team-count">Number of teams
+            <select id="team-count" name="teams"></select>
+          </label>
+          <label for="round-count">Game length
+            <select id="round-count" name="rounds">
+              <option value="all">Full board · 50 questions</option>
+              <option value="1">1 turn per team</option>
+              <option value="2">2 turns per team</option>
+              <option value="3">3 turns per team</option>
+              <option value="4">4 turns per team</option>
+            </select>
+          </label>
+        </div>
+        <p id="team-hint" class="setting-hint"></p>
+        <label class="rebound-setting" for="rebound-enabled">
+          <span><strong>Rebounds</strong><small>One extra try for the next team, worth half the points.</small></span>
+          <input type="checkbox" id="rebound-enabled" name="rebound" checked>
+        </label>
+        <details id="team-details" class="team-details">
+          <summary>Customise team names</summary>
+          <div id="team-fields" class="team-fields"></div>
+        </details>
+        <button class="primary start-button" type="submit">Start game</button>
+      </form>
+    </section>
+
+    <section id="game" class="game-view" hidden>
+      <header class="game-header">
+        <div>
+          <p id="board-kicker" class="eyebrow">Unit 3 · Vocabulary board</p>
+          <h1 id="game-title" tabindex="-1">Choose a number</h1>
+        </div>
+        <div id="turn-banner" class="turn-banner" aria-live="polite"></div>
+      </header>
+
+      <div class="game-layout">
+        <div class="play-area">
+          <section id="board-panel" class="board-panel panel" aria-label="Question board">
+            <div class="board-heading">
+              <p>Pick any available tile</p>
+              <p id="board-progress" class="progress-label"></p>
+            </div>
+            <div id="board" class="board"></div>
+          </section>
+          <section id="question-panel" class="question-panel panel" aria-label="Current question" hidden></section>
+          <section id="results-panel" class="results-panel panel" aria-label="Game results" hidden></section>
+        </div>
+
+        <aside class="scoreboard panel" aria-labelledby="score-title">
+          <div class="score-heading">
+            <h2 id="score-title">Scoreboard</h2>
+            <span>PTS</span>
+          </div>
+          <ol id="scores" class="scores"></ol>
+          <div class="score-footer">
+            <button type="button" class="quiet" id="finish-button">End game</button>
+            <button type="button" class="quiet" id="reset-button">New game</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="rules-dialog" aria-labelledby="rules-title">
+    <div class="dialog-body">
+      <h2 id="rules-title">How to play</h2>
+      <ol class="rules-list">
+        <li>The active team picks a numbered tile. Opening it reveals the question and its value.</li>
+        <li>The team discusses its answer. The host selects an option and locks it in.</li>
+        <li>A correct answer earns the full points. With rebounds on, the next team gets one try for half the points if the first team misses or passes.</li>
+        <li>Read the answer and example together. The next team then picks a tile, even if it just had a rebound.</li>
+        <li>The team with the most points wins. For equal turns, choose a fixed number of turns per team when setting up.</li>
+      </ol>
+      <form method="dialog" class="dialog-actions"><button class="primary" value="close">Got it</button></form>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog" class="dialog-body">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="dialog-actions">
+        <button class="quiet outlined" value="cancel" autofocus>Cancel</button>
+        <button class="primary" id="confirm-action" value="confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="no-script">Enable JavaScript in your browser to play Vocabulary Showdown.</p></noscript>
+</body>
+</html>
